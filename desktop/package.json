@@ -1,0 +1,58 @@
+{
+  "name": "vlr-hse-eurohinca",
+  "productName": "VLR HSE EUROHINCA",
+  "version": "1.0.0",
+  "description": "Application de bureau VLR HSE – EUROHINCA MAROC : réception en temps réel, tableau de bord HSE, actions correctives, exports.",
+  "author": "EUROHINCA MAROC",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node ../tests/kpi.test.js && node ../tests/store.test.js",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "exceljs": "^4.4.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ma.eurohinca.vlrhse",
+    "productName": "VLR HSE EUROHINCA",
+    "copyright": "EUROHINCA MAROC",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VLR HSE EUROHINCA",
+      "language": "1036"
+    }
+  }
+}
