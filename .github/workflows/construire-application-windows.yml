@@ -1,0 +1,34 @@
+name: Construire l'application Windows (VLR HSE)
+
+# Se lance à la demande (onglet Actions > « Construire l'application Windows » > Run workflow)
+# et automatiquement à chaque modification du dossier desktop.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['desktop/**', 'shared/**']
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Synchroniser la définition du formulaire
+        run: node ../sync-shared.js
+      - name: Installer les composants
+        run: npm install --no-audit --no-fund
+      - name: Contrôles automatiques
+        run: npm test
+      - name: Construire l'installateur Windows
+        run: npx electron-builder --win nsis --publish never
+      - name: Mettre l'installateur à disposition
+        uses: actions/upload-artifact@v4
+        with:
+          name: VLR-HSE-EUROHINCA-Installateur-Windows
+          path: desktop/dist/*.exe
+          if-no-files-found: error
